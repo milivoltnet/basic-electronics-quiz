@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Electronics Knowledge Test – 10 Questions</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; color: #333; }
+        h1 { text-align: center; color: #ff6600; font-size: 2.8em; margin-bottom: 30px; }
+        p { text-align: center; font-size: 1.3em; color: #555; margin-bottom: 50px; }
+        .elektronik-quiz { max-width: 900px; margin: 0 auto; background: #f8fbff; border: 3px solid #ff6600; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        ol { line-height: 2.8; font-size: 1.15em; }
+        label { display: block; margin: 10px 0; }
+        .quiz-buton { padding: 18px 50px; font-size: 1.4em; background: #ff6600; color: white; border: none; border-radius: 12px; cursor: pointer; }
+        .quiz-buton:disabled { background: #999; cursor: not-allowed; }
+        .quiz-sonuc { text-align: center; }
+    </style>
+</head>
+<body>
+
+    <h1>Basic Electronics Knowledge Test – 10 Questions</h1>
+
+    <p>Test your basic electronics knowledge. Get your score instantly and share it!</p>
+
+    <div class="elektronik-quiz">
+        <form>
+            <ol>
+                <li>Which instrument measures voltage?<br>
+                    <label><input type="radio" name="q1" value="yanlis"> Ammeter</label><br>
+                    <label><input type="radio" name="q1" value="yanlis"> Ohmmeter</label><br>
+                    <label><input type="radio" name="q1" value="dogru"> Voltmeter</label>
+                </li>
+                <li>Which component allows current to flow in only one direction?<br>
+                    <label><input type="radio" name="q2" value="dogru"> Diode</label><br>
+                    <label><input type="radio" name="q2" value="yanlis"> Resistor</label><br>
+                    <label><input type="radio" name="q2" value="yanlis"> Capacitor</label>
+                </li>
+                <li>What does LED stand for?<br>
+                    <label><input type="radio" name="q3" value="dogru"> Light Emitting Diode</label><br>
+                    <label><input type="radio" name="q3" value="yanlis"> Low Energy Display</label><br>
+                    <label><input type="radio" name="q3" value="yanlis"> Light Energy Device</label>
+                </li>
+                <li>According to Ohm's Law, how is current calculated?<br>
+                    <label><input type="radio" name="q4" value="yanlis"> I = V × R</label><br>
+                    <label><input type="radio" name="q4" value="dogru"> I = V / R</label><br>
+                    <label><input type="radio" name="q4" value="yanlis"> I = R / V</label>
+                </li>
+                <li>How do you find total resistance for resistors in series?<br>
+                    <label><input type="radio" name="q5" value="yanlis"> Product</label><br>
+                    <label><input type="radio" name="q5" value="dogru"> Sum</label><br>
+                    <label><input type="radio" name="q5" value="yanlis"> Sum of reciprocals</label>
+                </li>
+                <li>What is the primary function of a capacitor?<br>
+                    <label><input type="radio" name="q6" value="yanlis"> Limit current</label><br>
+                    <label><input type="radio" name="q6" value="dogru"> Store energy</label><br>
+                    <label><input type="radio" name="q6" value="yanlis"> Generate magnetic field</label>
+                </li>
+                <li>What is the most common use of a transistor?<br>
+                    <label><input type="radio" name="q7" value="yanlis"> Store energy</label><br>
+                    <label><input type="radio" name="q7" value="dogru"> Amplify or switch current</label><br>
+                    <label><input type="radio" name="q7" value="yanlis"> Change resistance</label>
+                </li>
+                <li>What is the equivalent resistance of two 10 Ω resistors in parallel?<br>
+                    <label><input type="radio" name="q8" value="yanlis"> 20 Ω</label><br>
+                    <label><input type="radio" name="q8" value="yanlis"> 10 Ω</label><br>
+                    <label><input type="radio" name="q8" value="dogru"> 5 Ω</label>
+                </li>
+                <li>What do the first two color bands on a resistor indicate?<br>
+                    <label><input type="radio" name="q9" value="dogru"> First two digits of the value</label><br>
+                    <label><input type="radio" name="q9" value="yanlis"> Tolerance</label><br>
+                    <label><input type="radio" name="q9" value="yanlis"> Multiplier only</label>
+                </li>
+                <li>Which setting is used on a multimeter to measure resistance?<br>
+                    <label><input type="radio" name="q10" value="yanlis"> Volt</label><br>
+                    <label><input type="radio" name="q10" value="yanlis"> Amp</label><br>
+                    <label><input type="radio" name="q10" value="dogru"> Ohm (Ω)</label>
+                </li>
+            </ol>
+
+            <div style="text-align:center; margin:60px 0;">
+                <button type="button" class="quiz-buton">Show Result</button>
+            </div>
+        </form>
+
+        <div class="quiz-sonuc" style="display:none;"></div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const buton = document.querySelector('.quiz-buton');
+        if (!buton) return;
+
+        buton.addEventListener('click', function() {
+            let correctCount = 0;
+            const checkedInputs = document.querySelectorAll('input[type="radio"]:checked');
+            
+            checkedInputs.forEach(function(input) {
+                if (input.value === "dogru") correctCount++;
+            });
+
+            const totalQuestions = 10;
+
+            let message = "";
+            if (correctCount >= 9) message = "⚡ You're an electronics master! King of the circuits!";
+            else if (correctCount >= 7) message = "🔥 Great job! You really know your stuff.";
+            else if (correctCount >= 5) message = "👍 Not bad – a bit more practice and you'll be great.";
+            else message = "💡 Strengthen the basics and you'll soar!";
+
+            let shareText = encodeURIComponent(`I scored ${correctCount}/10 on the Basic Electronics Quiz at milivolt.news! ${message} Try it yourself:`);
+            let siteUrl = encodeURIComponent(window.location.href);
+
+            let resultDiv = document.querySelector('.quiz-sonuc');
+            resultDiv.innerHTML = `
+                <div style="background:#e6ffe6; padding:30px; margin-top:30px; border-radius:15px; border:3px solid #00aa00; text-align:center;">
+                    <h2 style="color:#00aa00;">Your Score: ${correctCount}/10</h2>
+                    <p style="font-size:1.3em;">${message}</p>
+                    <p><strong>Share Your Result:</strong></p>
+                    <div>
+                        <a href="https://twitter.com/intent/tweet?text=${shareText}%20${siteUrl}" target="_blank" style="background:#1DA1F2; color:white; padding:12px 25px; margin:10px; border-radius:8px; text-decoration:none;">🐦 Share on X</a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=${siteUrl}" target="_blank" style="background:#1877F2; color:white; padding:12px 25px; margin:10px; border-radius:8px; text-decoration:none;">📘 Facebook</a>
+                        <a href="https://wa.me/?text=${shareText}%20${siteUrl}" target="_blank" style="background:#25D366; color:white; padding:12px 25px; margin:10px; border-radius:8px; text-decoration:none;">💬 WhatsApp</a>
+                    </div>
+                </div>
+            `;
+            resultDiv.style.display = "block";
+
+            this.disabled = true;
+            this.textContent = "Result Shown ✓";
+            this.style.background = "#999";
+        });
+    });
+    </script>
+</body>
+</html>
